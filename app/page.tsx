@@ -130,19 +130,20 @@ export default function App() {
   };
 
   const handleDateClick = (date: Date) => {
-    setSelectedEvent(undefined);
-    setSelectedDate(date);
-    setModalKey((key) => key + 1);
-    setIsModalOpen(true);
+    // TODO:実装途中
+    // setSelectedEvent(undefined);
+    // setSelectedDate(date);
+    // setModalKey((key) => key + 1);
+    // setIsModalOpen(true);
   };
 
   const handleTimeSlotClick = (date: Date, hour: number) => {
-    const newDate = new Date(date);
-    newDate.setHours(hour, 0, 0, 0);
-    setSelectedEvent(undefined);
-    setSelectedDate(newDate);
-    setModalKey((key) => key + 1);
-    setIsModalOpen(true);
+    // const newDate = new Date(date);
+    // newDate.setHours(hour, 0, 0, 0);
+    // setSelectedEvent(undefined);
+    // setSelectedDate(newDate);
+    // setModalKey((key) => key + 1);
+    // setIsModalOpen(true);
   };
 
   const handleEventClick = (event: CalendarEvent) => {

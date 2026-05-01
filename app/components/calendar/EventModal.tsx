@@ -116,7 +116,7 @@ export function EventModal({
       <div className="bg-white rounded-lg shadow-xl w-full max-w-2xl max-h-[90vh] overflow-y-auto">
         <div className="flex items-center justify-between p-3 md:p-4 border-b border-gray-200">
           <h2 className="text-lg md:text-xl">
-            {event ? 'イベントを編集' : '新しいイベント'}
+            {event ? 'イベント内容' : '新しいイベント'}
           </h2>
           <button
             onClick={onClose}
@@ -136,6 +136,7 @@ export function EventModal({
                 placeholder="タイトルを追加"
                 className="w-full text-lg md:text-2xl border-b border-gray-300 pb-2 focus:outline-none focus:border-blue-500"
                 required
+                disabled
               />
             </div>
 
@@ -149,6 +150,7 @@ export function EventModal({
                     onChange={(e) => setStartDate(e.target.value)}
                     className="w-full sm:flex-1 px-2 md:px-3 py-2 text-sm md:text-base border border-gray-300 rounded focus:outline-none focus:border-blue-500"
                     required
+                    disabled
                   />
                   <input
                     type="time"
@@ -156,6 +158,7 @@ export function EventModal({
                     onChange={(e) => setStartTime(e.target.value)}
                     className="w-full sm:w-auto px-2 md:px-3 py-2 text-sm md:text-base border border-gray-300 rounded focus:outline-none focus:border-blue-500"
                     required
+                    disabled
                   />
                 </div>
                 <div className="flex flex-col sm:flex-row gap-2 sm:gap-4">
@@ -165,6 +168,7 @@ export function EventModal({
                     onChange={(e) => setEndDate(e.target.value)}
                     className="w-full sm:flex-1 px-2 md:px-3 py-2 text-sm md:text-base border border-gray-300 rounded focus:outline-none focus:border-blue-500"
                     required
+                    disabled
                   />
                   <input
                     type="time"
@@ -172,6 +176,7 @@ export function EventModal({
                     onChange={(e) => setEndTime(e.target.value)}
                     className="w-full sm:w-auto px-2 md:px-3 py-2 text-sm md:text-base border border-gray-300 rounded focus:outline-none focus:border-blue-500"
                     required
+                    disabled
                   />
                 </div>
               </div>
@@ -183,8 +188,9 @@ export function EventModal({
                 type="text"
                 value={location}
                 onChange={(e) => setLocation(e.target.value)}
-                placeholder="場所を追加"
+                placeholder="場所は設定されていません。"
                 className="flex-1 px-2 md:px-3 py-2 text-sm md:text-base border border-gray-300 rounded focus:outline-none focus:border-blue-500"
+                disabled
               />
             </div>
 
@@ -193,9 +199,10 @@ export function EventModal({
               <textarea
                 value={description}
                 onChange={(e) => setDescription(e.target.value)}
-                placeholder="説明を追加"
+                placeholder="説明は設定されていません。"
                 rows={4}
                 className="flex-1 px-2 md:px-3 py-2 text-sm md:text-base border border-gray-300 rounded focus:outline-none focus:border-blue-500"
+                disabled
               />
             </div>
 
@@ -206,7 +213,7 @@ export function EventModal({
                   <button
                     key={c.value}
                     type="button"
-                    onClick={() => setColor(c.value)}
+                    // onClick={() => setColor(c.value)}
                     className={`w-7 h-7 md:w-8 md:h-8 rounded-full ${
                       color === c.value ? 'ring-2 ring-offset-2 ring-blue-500' : ''
                     }`}
@@ -219,7 +226,8 @@ export function EventModal({
           </div>
 
           <div className="flex flex-col-reverse sm:flex-row sm:items-center sm:justify-between gap-3 mt-6 md:mt-8 pt-4 md:pt-6 border-t border-gray-200">
-            <div>
+            {/* TODO:イベントの削除と保存 実装途中 */}
+            {/* <div>
               {event && onDelete && (
                 <button
                   type="button"
@@ -229,7 +237,7 @@ export function EventModal({
                   削除
                 </button>
               )}
-            </div>
+            </div> */}
             <div className="flex gap-2">
               <button
                 type="button"
@@ -238,12 +246,12 @@ export function EventModal({
               >
                 キャンセル
               </button>
-              <button
+              {/* <button
                 type="submit"
                 className="flex-1 sm:flex-none px-4 py-2 bg-blue-600 text-white rounded hover:bg-blue-700 text-sm md:text-base"
               >
                 保存
-              </button>
+              </button> */}
             </div>
           </div>
         </form>

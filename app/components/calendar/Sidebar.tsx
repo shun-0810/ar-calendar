@@ -135,7 +135,8 @@ export function Sidebar({ currentDate, onDateSelect, isOpen, onClose }: SidebarP
         </div>
       </div>
 
-      <div className="space-y-2">
+      {/* TODO:未途中 */}
+      {/* <div className="space-y-2">
         <div className="text-sm text-gray-600 mb-2">マイカレンダー</div>
         <label className="flex items-center gap-2 cursor-pointer hover:bg-gray-50 p-2 rounded">
           <input
@@ -172,7 +173,7 @@ export function Sidebar({ currentDate, onDateSelect, isOpen, onClose }: SidebarP
             <span className="text-sm">リマインダー</span>
           </div>
         </label>
-      </div>
+      </div> */}
     </div>
   );
 }

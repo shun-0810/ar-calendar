@@ -76,7 +76,8 @@ export function CalendarHeader({
 
       {/* 右側セクション */}
       <div className="flex items-center gap-1 md:gap-3">
-        <button className="hidden sm:block p-2 hover:bg-gray-100 rounded-full">
+        {/* TODO:未実装 */}
+        {/* <button className="hidden sm:block p-2 hover:bg-gray-100 rounded-full">
           <Search className="w-5 h-5 text-gray-600" />
         </button>
         <button className="hidden md:block p-2 hover:bg-gray-100 rounded-full">
@@ -84,7 +85,7 @@ export function CalendarHeader({
         </button>
         <button className="hidden md:block p-2 hover:bg-gray-100 rounded-full">
           <Settings className="w-5 h-5 text-gray-600" />
-        </button>
+        </button> */}
 
         <div className="flex items-center gap-1 md:gap-2 md:ml-4">
           <button
@@ -120,13 +121,13 @@ export function CalendarHeader({
         </div>
       </div>
 
-      {/* イベント作成ボタン（FAB） */}
-      <button
+      {/* イベント作成ボタン（FAB） TODO:未途中 */}
+      {/* <button
         onClick={onCreateEvent}
         className="fixed bottom-4 right-4 md:bottom-6 md:right-6 w-12 h-12 md:w-14 md:h-14 bg-white shadow-lg rounded-full flex items-center justify-center hover:shadow-xl transition-shadow border border-gray-200 z-20"
       >
         <Plus className="w-5 h-5 md:w-6 md:h-6 text-blue-600" />
-      </button>
+      </button> */}
     </header>
   );
 }
