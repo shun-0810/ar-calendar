@@ -1,6 +1,6 @@
 'use client';
 
-import { useEffect, useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { CalendarHeader } from './components/calendar/CalendarHeader';
 import { MonthView } from './components/calendar/MonthView';
 import { WeekView } from './components/calendar/WeekView';
@@ -56,6 +56,8 @@ export default function App() {
   const [isSidebarOpen, setIsSidebarOpen] = useState(false);
   const [modalKey, setModalKey] = useState(0);
   const [events, setEvents] = useState<CalendarEvent[]>([]);
+  const touchStartX = useRef<number | null>(null);
+  const touchStartY = useRef<number | null>(null);
 
   useEffect(() => {
     const supabaseUrl = process.env.NEXT_PUBLIC_SUPABASE_URL;
@@ -122,6 +124,44 @@ export default function App() {
     setCurrentDate(new Date());
   };
 
+  const handleTouchStart = (event: React.TouchEvent<HTMLDivElement>) => {
+    if (isModalOpen || isSidebarOpen) {
+      return;
+    }
+
+    const touch = event.touches[0];
+    touchStartX.current = touch.clientX;
+    touchStartY.current = touch.clientY;
+  };
+
+  const handleTouchEnd = (event: React.TouchEvent<HTMLDivElement>) => {
+    if (
+      isModalOpen ||
+      isSidebarOpen ||
+      touchStartX.current === null ||
+      touchStartY.current === null
+    ) {
+      return;
+    }
+
+    const touch = event.changedTouches[0];
+    const deltaX = touch.clientX - touchStartX.current;
+    const deltaY = touch.clientY - touchStartY.current;
+
+    touchStartX.current = null;
+    touchStartY.current = null;
+
+    if (Math.abs(deltaX) < 60 || Math.abs(deltaX) < Math.abs(deltaY) * 1.5) {
+      return;
+    }
+
+    if (deltaX < 0) {
+      handleNext();
+    } else {
+      handlePrevious();
+    }
+  };
+
   const handleCreateEvent = () => {
     setSelectedEvent(undefined);
     setSelectedDate(currentDate);
@@ -129,7 +169,7 @@ export default function App() {
     setIsModalOpen(true);
   };
 
-  const handleDateClick = (date: Date) => {
+  const handleDateClick = (_date: Date) => {
     // TODO:実装途中
     // setSelectedEvent(undefined);
     // setSelectedDate(date);
@@ -137,7 +177,7 @@ export default function App() {
     // setIsModalOpen(true);
   };
 
-  const handleTimeSlotClick = (date: Date, hour: number) => {
+  const handleTimeSlotClick = (_date: Date, _hour: number) => {
     // const newDate = new Date(date);
     // newDate.setHours(hour, 0, 0, 0);
     // setSelectedEvent(undefined);
@@ -193,7 +233,11 @@ export default function App() {
         onToggleSidebar={() => setIsSidebarOpen(!isSidebarOpen)}
       />
 
-      <div className="flex-1 flex overflow-hidden relative">
+      <div
+        className="flex-1 flex overflow-hidden relative"
+        onTouchStart={handleTouchStart}
+        onTouchEnd={handleTouchEnd}
+      >
         {/* モバイルオーバーレイ */}
         {isSidebarOpen && (
           <div
