@@ -197,7 +197,7 @@ export default function App() {
         {/* モバイルオーバーレイ */}
         {isSidebarOpen && (
           <div
-            className="fixed inset-0 bg-black bg-opacity-50 z-10 md:hidden"
+            className="fixed inset-0 bg-gray-200/70 z-10 md:hidden"
             onClick={() => setIsSidebarOpen(false)}
           />
         )}
